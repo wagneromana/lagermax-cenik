@@ -1,0 +1,4 @@
+*{box-sizing:border-box}
+:root{--bg:#f3f5f9;--card:#fff;--ink:#16202e;--muted:#667085;--line:#e3e8ef;--brand:#0b4ea2;--brand-d:#083b7d;--accent:#e8f0fc;--warn:#fff4e0;--warn-ink:#8a5200;--err:#b42318}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}

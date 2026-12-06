@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Důvěrný ceník Lagermax – nikdy do gitu
+scripts/*.xlsx
+src/data/tariff.json
+*.xlsx
