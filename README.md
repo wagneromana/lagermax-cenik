@@ -2,8 +2,9 @@
 
 Kalkulačka ceny přepravy **CZ ⇄ DE** podle ceníku Lagermax (plátce DE, platnost 2025).
 
-> **Ceník v repozitáři není** (je důvěrný). Na webu se při prvním otevření nahraje soubor `tariff.json`
-> a uloží se jen v prohlížeči daného zařízení. Lokálně (`npm run dev`) se použije `src/data/tariff.json`, pokud existuje.
+> **Ceník v repozitáři není** (je důvěrný). Na webu se při prvním otevření nahraje Excel s ceníkem (`.xlsx`),
+> zpracuje se přímo v prohlížeči (nikam se neodesílá) a uloží se jen v prohlížeči daného zařízení.
+> Lokálně (`npm run dev`) se použije `src/data/tariff.json`, pokud existuje.
 > Excel ani `tariff.json` nikdy necommitujte (jsou v `.gitignore`).
 
 1. Uživatel zadá **odkud** a **kam** (našeptávač adres, jen CZ a DE).
@@ -33,13 +34,12 @@ npm run build    # produkční build do dist/
 
 ## Roční aktualizace ceníku
 
-```
-pip3 install openpyxl
-python3 scripts/extract_tariff.py scripts/cennik-2026.xlsx src/data/tariff.json
-npm test
-```
+V aplikaci dole klikněte na „Nahrát jiný ceník“ a vyberte nový Excel (list `New Rate book format`).
+Parser je v `src/lib/xlsxTariff.js`; pokud dopravce změní rozložení listu, upravte ho tam.
 
-Skript čte list `New Rate book format` a zachovává odkazy na buňky. Pokud se změní rozložení listu, uprav skript.
+Volitelně lze ceník převést do JSON i skriptem (`pip3 install openpyxl`,
+`python3 scripts/extract_tariff.py ceník.xlsx src/data/tariff.json`), aplikace přijme `.xlsx` i `.json`.
+Testy (`npm test`) ověřují, že oba způsoby dávají totéž, pokud jsou lokálně k dispozici.
 
 ## Poznámky
 
