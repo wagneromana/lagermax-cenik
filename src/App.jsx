@@ -36,9 +36,13 @@ export default function App() {
   const [fuelOn, setFuelOn] = useState(true)
   const [month, setMonth] = useState(thisMonth)
   const fuelPct = fuelOn ? fuel[month] ?? 0 : 0
+  const showPct = (m) => (fuel[m] === undefined ? '' : String(fuel[m]).replace('.', ','))
+  const [fuelText, setFuelText] = useState(() => showPct(month)) // text v poli, aby šla psát čárka
+  useEffect(() => setFuelText(showPct(month)), [month]) // eslint-disable-line react-hooks/exhaustive-deps
   const setFuelPct = (v) => {
+    setFuelText(v)
     const next = { ...fuel }
-    if (v === '') delete next[month]; else next[month] = num(v)
+    if (v.trim() === '') delete next[month]; else next[month] = num(v)
     setFuel(next); localStorage.setItem(FUEL_KEY, JSON.stringify(next))
   }
   const valid = tariff ? validity(tariff) : null
@@ -146,7 +150,7 @@ export default function App() {
               <div className="field"><label htmlFor="month">Měsíc</label>
                 <input id="month" type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} /></div>
               <div className="field"><label htmlFor="fuel">Příplatek (%)</label>
-                <input id="fuel" inputMode="decimal" value={fuel[month] ?? ''} onChange={(e) => setFuelPct(e.target.value)} placeholder="např. 12" /></div>
+                <input id="fuel" inputMode="decimal" value={fuelText} onChange={(e) => setFuelPct(e.target.value)} placeholder="např. 12" /></div>
             </div>
           )}
           {fuelOn && fuel[month] === undefined && <p className="hint error">Pro {month} není příplatek zadaný, cena je zatím bez něj.</p>}
